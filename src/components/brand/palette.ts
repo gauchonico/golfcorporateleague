@@ -12,6 +12,7 @@ export const brand = {
   gold: "#C7A45D",
   ivory: "#F7F5EF",
   charcoal: "#202722",
+  stone: "#5F6B63",
   // derived
   forest950: "#0A2419",
   forest800: "#184A35",

@@ -176,7 +176,13 @@ export type EvaluationPhase = {
   status: "planned" | "in_progress" | "complete";
 };
 
-export type FormType = "team_interest" | "sponsor_enquiry" | "general_contact" | "prospectus_request" | "newsletter";
+export type FormType =
+  | "expression_of_interest"
+  | "team_interest"
+  | "sponsor_enquiry"
+  | "general_contact"
+  | "prospectus_request"
+  | "newsletter";
 
 export type FormSubmission = {
   id: string;

@@ -5,10 +5,10 @@
  */
 
 export const vision =
-  "To be East Africa's leading corporate golf platform, where business relationships, sporting excellence and community impact grow together.";
+  "To build a sustainable and inclusive golf league for Uganda, where institutional relationships, sporting excellence and community impact grow together.";
 
 export const mission =
-  "To run a well-organised, inclusive corporate golf league that connects business leaders, grows the game among young people, especially girls, and leaves host courses and communities better than we found them.";
+  "To bring businesses, government institutions, NGOs and civil society together through golf, while growing the game among young people, especially girls, and promoting environmental sustainability at participating golf courses.";
 
 export const strategicPillars = [
   {
@@ -139,4 +139,75 @@ export const leagueFaqs = [
     q: "How does the league support community impact?",
     a: "Part of the league's activity supports School Golf & Girls' Development and ESG work at host courses. See those pages for targets and progress.",
   },
+];
+
+/* ════════════════════════════════════════════════════════════════
+   PRE-LAUNCH COPY (Website Update Brief, 1 Dec 2026)
+   Strategic commitments only. No formats, venues, numbers, packages
+   or implementation detail until management approves them.
+   ════════════════════════════════════════════════════════════════ */
+
+export const prelaunch = {
+  introTitle: "Introducing Golf Corporate League Uganda",
+  intro:
+    "Bringing together businesses, government institutions, NGOs and civil society organisations through golf, professional networking, strategic partnerships and sustainable impact.",
+  beyond:
+    "Beyond the fairways, we are committed to growing golf in schools, empowering young people, increasing girls' participation in the sport and promoting environmental sustainability.",
+  newChapter: "A new chapter in Uganda's golfing landscape is about to begin.",
+  launchLine: "Join us for the official launch on 8 December 2026, planned for Entebbe Club.",
+};
+
+export const conceptParagraphs = [
+  "Golf Corporate League Uganda is a new platform that brings organisations together through the game of golf. It uses the course as a meeting place where institutions build relationships, exchange ideas and collaborate.",
+  "The League welcomes the private sector, government institutions, non-governmental organisations and civil society. Golf brings them together around shared values of integrity, respect and fair play.",
+  "Our long-term ambition is to develop a sustainable and inclusive golf league that grows the game in Uganda, strengthens institutional networks and creates lasting social impact.",
+];
+
+export const participationSectors = [
+  { key: "private", title: "Private sector companies", body: "Businesses of every size building client, partner and team relationships on the course." },
+  { key: "government", title: "Government institutions", body: "Public bodies connecting with partners across sectors in a relaxed, professional setting." },
+  { key: "ngo", title: "NGOs", body: "Development organisations meeting the institutions they work alongside." },
+  { key: "civil", title: "Civil society organisations", body: "Community and professional bodies joining a growing national network." },
+] as const;
+
+export const objectives = [
+  "Promote golf as a platform for institutional networking.",
+  "Foster business relationships and cross-sector collaboration.",
+  "Grow golf in schools and increase the participation of girls and young people.",
+  "Champion environmental sustainability at participating golf courses.",
+  "Build a sustainable and inclusive golf league for Uganda.",
+];
+
+export const impactCommitments = [
+  {
+    key: "schools",
+    title: "Golf in schools",
+    body: "Promoting and developing golf in schools, so more young Ugandans can discover the game.",
+    image: "homeSchoolGolf",
+  },
+  {
+    key: "girls",
+    title: "Girls and young people",
+    body: "Increasing the participation of girls and young people in golf, on and off the course.",
+    image: "howCoaching",
+  },
+  {
+    key: "next-gen",
+    title: "The next generation of golfers",
+    body: "Supporting the development of Uganda's next generation of golfers and future leaders.",
+    image: "howPathways",
+  },
+  {
+    key: "environment",
+    title: "Environmental sustainability",
+    body: "Tree planting and responsible waste management at participating golf courses.",
+    image: "esgTrees",
+  },
+] as const;
+
+export const partnerReasons = [
+  { title: "Connect across sectors", body: "Engage leaders from business, government, NGOs and civil society through a shared passion for golf." },
+  { title: "Grow the game", body: "Help develop golf in schools and open the sport to more girls and young people." },
+  { title: "Champion sustainability", body: "Be associated with tree planting and responsible waste management at participating courses." },
+  { title: "Be there from the start", body: "Join a new chapter in Uganda's golfing landscape from its official launch." },
 ];

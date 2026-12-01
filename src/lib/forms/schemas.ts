@@ -51,6 +51,29 @@ export const generalContactSchema = z.object({
   message: z.string().trim().min(10, "Please add a short message (10+ characters)").max(4000),
 });
 
+/** Pre-launch "Register Your Interest" form (brief §2F). Not a team/tournament registration. */
+export const interestOptions = [
+  { value: "participation", label: "Participation" },
+  { value: "sponsorship", label: "Sponsorship" },
+  { value: "partnership", label: "Partnership" },
+  { value: "general", label: "General Enquiry" },
+] as const;
+
+export const expressionOfInterestSchema = z.object({
+  ...base,
+  formType: z.literal("expression_of_interest"),
+  phone: z
+    .string({ message: "Please enter a telephone number" })
+    .trim()
+    .min(7, "Please enter a telephone number")
+    .max(30)
+    .regex(/^[+()\d\s-]+$/, "Use digits, spaces, +, - or brackets only"),
+  organisation: z.string().trim().min(2, "Please enter your organisation").max(160),
+  designation: z.string().trim().min(2, "Please enter your designation / job title").max(120),
+  interest: z.enum(["participation", "sponsorship", "partnership", "general"], { message: "Please choose the nature of your interest" }),
+  message: z.string().trim().max(2000).optional().or(z.literal("")),
+});
+
 /** Footer newsletter: email only. Consent is given by submitting (notice shown beside the field). */
 export const newsletterSchema = z.object({
   formType: z.literal("newsletter"),
@@ -60,6 +83,7 @@ export const newsletterSchema = z.object({
 });
 
 export const anyFormSchema = z.discriminatedUnion("formType", [
+  expressionOfInterestSchema,
   teamInterestSchema,
   sponsorEnquirySchema,
   generalContactSchema,
@@ -69,6 +93,7 @@ export const anyFormSchema = z.discriminatedUnion("formType", [
 export type AnyFormInput = z.infer<typeof anyFormSchema>;
 
 export const schemaFor: Record<FormType, z.ZodTypeAny> = {
+  expression_of_interest: expressionOfInterestSchema,
   team_interest: teamInterestSchema,
   sponsor_enquiry: sponsorEnquirySchema,
   prospectus_request: sponsorEnquirySchema,
@@ -78,6 +103,7 @@ export const schemaFor: Record<FormType, z.ZodTypeAny> = {
 
 /** Which inbox each form routes to (keys of contactRouting). */
 export const routeFor: Record<FormType, "league" | "partnerships" | "general"> = {
+  expression_of_interest: "general", // all pre-launch enquiries → info@golfcorporateleague.com
   team_interest: "league",
   sponsor_enquiry: "partnerships",
   prospectus_request: "partnerships",
@@ -86,6 +112,7 @@ export const routeFor: Record<FormType, "league" | "partnerships" | "general"> =
 };
 
 export const formLabels: Record<FormType, string> = {
+  expression_of_interest: "Expression of interest",
   team_interest: "Corporate team interest",
   sponsor_enquiry: "Sponsor enquiry",
   prospectus_request: "Prospectus request",

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} ${site.country} | ${site.tagline}`,
-    template: `%s | GCL ${site.country}`,
+    template: `%s | ${site.name} ${site.country}`,
   },
   description: site.description,
   openGraph: {

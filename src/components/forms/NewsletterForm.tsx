@@ -81,7 +81,7 @@ export function NewsletterForm() {
           <span role="alert" className="font-semibold text-red-800">{state.message}</span>
         ) : (
           <>
-            Fixtures, results and impact updates. Unsubscribe any time. See our{" "}
+            Launch news and League updates. Unsubscribe any time. See our{" "}
             <Link href="/privacy" className="underline underline-offset-2">privacy notice</Link>.
           </>
         )}

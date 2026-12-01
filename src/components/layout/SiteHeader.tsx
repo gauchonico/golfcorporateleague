@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { mainNav } from "@/lib/config/site";
+import { mainNav, registerCta } from "@/lib/config/site";
 import { cn } from "@/lib/utils";
 
-const desktopNav = mainNav.filter((n) => n.href !== "/" && n.href !== "/contact");
+const desktopNav = mainNav;
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -54,7 +54,7 @@ export function SiteHeader() {
         <Logo />
 
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-6 2xl:gap-8">
+          <ul className="flex items-center gap-5 2xl:gap-7">
             {desktopNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -65,7 +65,7 @@ export function SiteHeader() {
                     isActive(item.href) ? "text-gold" : "text-white/85 hover:text-white"
                   )}
                 >
-                  {item.label.replace("School Golf & Girls", "School Golf").replace("Sponsors & Partners", "Sponsors")}
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -73,8 +73,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact?form=team" className="btn-gold hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
-            Join the League <ArrowRight size={16} />
+          <Link href={registerCta.href} className="btn-gold hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
+            {registerCta.label} <ArrowRight size={16} />
           </Link>
           <button
             type="button"
@@ -94,6 +94,9 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-nav" className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-forest-950 pt-24 xl:hidden [padding-bottom:max(2.5rem,env(safe-area-inset-bottom))]">
           <nav aria-label="Mobile" className="container-x">
+            <Link href={registerCta.href} className="btn-gold mb-5 w-full !py-3.5 text-base">
+              {registerCta.label} <ArrowRight size={18} />
+            </Link>
             <ul className="grid gap-1">
               {mainNav.map((item) => (
                 <li key={item.href}>
@@ -110,10 +113,6 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <Link href="/contact?form=team" className="btn-gold">Join the League</Link>
-              <Link href="/sponsors#enquire" className="btn-ghost-light">Become a Partner</Link>
-            </div>
           </nav>
         </div>
       )}

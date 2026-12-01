@@ -132,3 +132,79 @@
 @utility pb-safe {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
+
+/* ─── Golf animation (Coming Soon) ───────────────────────────────
+   Timeline (7s loop): 0–42% flight · 42–56% bounce · 56–76% roll · 76–82% drop in hole */
+.golf-anim .ga-ball-x {
+  animation: ga-x 7s cubic-bezier(0.3, 0.1, 0.4, 1) infinite;
+}
+.golf-anim .ga-ball-y {
+  animation: ga-y 7s linear infinite;
+}
+.golf-anim .ga-ball-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ga-drop 7s linear infinite;
+}
+.golf-anim .ga-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ga-shadow 7s linear infinite;
+}
+.golf-anim .ga-flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: ga-flag 1.6s ease-in-out infinite;
+}
+.golf-anim .ga-cloud-1 {
+  animation: ga-cloud 22s linear infinite;
+}
+.golf-anim .ga-cloud-2 {
+  animation: ga-cloud 30s linear infinite reverse;
+}
+
+@keyframes ga-x {
+  0%, 4% { transform: translateX(0); }
+  42% { transform: translateX(226px); }
+  56% { transform: translateX(244px); }
+  76% { transform: translateX(258px); }
+  100% { transform: translateX(258px); }
+}
+@keyframes ga-y {
+  0%, 4% { transform: translateY(0); }
+  14% { transform: translateY(-96px); }
+  24% { transform: translateY(-118px); }
+  34% { transform: translateY(-80px); }
+  42% { transform: translateY(0); }
+  48% { transform: translateY(-14px); }
+  56% { transform: translateY(0); }
+  76% { transform: translateY(4px); }
+  100% { transform: translateY(4px); }
+}
+@keyframes ga-drop {
+  0%, 76% { transform: scale(1); opacity: 1; }
+  82% { transform: translateY(4px) scale(0.2); opacity: 0; }
+  96% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ga-shadow {
+  0%, 4% { transform: scale(1); opacity: 0.4; }
+  24% { transform: scale(0.45); opacity: 0.15; }
+  42% { transform: scale(1); opacity: 0.4; }
+  76% { transform: scale(1); opacity: 0.4; }
+  82%, 96% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 0.4; }
+}
+@keyframes ga-flag {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(-6deg) scaleX(0.9); }
+}
+@keyframes ga-cloud {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(120px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .golf-anim * {
+    animation: none !important;
+  }
+}

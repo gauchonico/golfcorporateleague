@@ -80,6 +80,17 @@ references/               design references (Dribbble landing, dashboard target)
 
 ---
 
+## Pre-launch mode (from 1 Dec 2026)
+
+Per the management **Website Update Brief**, the public site shows only: Home, About the League, Our Impact, Official Launch, Partner With Us, Contact, and **Register Your Interest**.
+
+- **Hidden (kept, not deleted):** `/the-league`, `/tournaments`, `/standings`, `/sponsors`, `/school-golf`, `/esg`, `/media`. Any URL under them (including direct links) shows the **Coming Soon** page with `X-Robots-Tag: noindex`, and they're left out of `sitemap.xml`.
+- **Publish a page after approval:** remove it from `hiddenRoutes` in `src/lib/config/site.ts` **and** from the `matcher` in `src/proxy.ts`, then add it back to `mainNav` if needed.
+- **Launch details** live in `launch` in `src/lib/config/site.ts`. Set `time` once the committee confirms it, and it appears everywhere.
+- **Leadership** profiles: set `NEXT_PUBLIC_SHOW_LEADERSHIP=true` once approved.
+- **CMS:** placeholder news and galleries were moved to **draft** in the database.
+- **Forms:** one "Register Your Interest" form (`expression_of_interest`) → info@golfcorporateleague.com.
+
 ## Neon backend (free plan)
 
 Project **gcl-uganda** (`aws-eu-central-1`, Frankfurt, the closest Neon region to Uganda) is already created and linked (`.neon`, git-ignored).
