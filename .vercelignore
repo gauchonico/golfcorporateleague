@@ -7,3 +7,4 @@
 # Design references aren't needed to build the site
 references
 *.png.bak
+.smtp-password

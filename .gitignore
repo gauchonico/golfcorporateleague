@@ -12,3 +12,7 @@ next-env.d.ts
 
 .vercel
 .env*
+.smtp-password
+
+# The template has no secrets: keep it in the repo
+!.env.example

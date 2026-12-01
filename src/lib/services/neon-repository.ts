@@ -60,7 +60,18 @@ function requireSql() {
 const s = (v: unknown) => (v == null ? null : String(v));
 const n = (v: unknown) => (v == null ? null : Number(v));
 const iso = (v: unknown) => (v instanceof Date ? v.toISOString() : v == null ? null : String(v));
-const isoDate = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : v == null ? null : String(v).slice(0, 10));
+/**
+ * Postgres `date` columns come back as a JS Date at LOCAL midnight. Use local
+ * components; toISOString() would shift the day in timezones ahead of UTC.
+ */
+const isoDate = (v: unknown) => {
+  if (v == null) return null;
+  if (v instanceof Date) {
+    const p = (n: number) => String(n).padStart(2, "0");
+    return `${v.getFullYear()}-${p(v.getMonth() + 1)}-${p(v.getDate())}`;
+  }
+  return String(v).slice(0, 10);
+};
 
 const toLeader = (r: Row): Leader => ({
   id: String(r.id), name: String(r.name), role: s(r.role), status: r.status as Leader["status"],

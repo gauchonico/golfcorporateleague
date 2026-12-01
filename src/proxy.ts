@@ -8,7 +8,7 @@ import { getAuth } from "@/lib/auth/server";
  * Demo mode (no auth env): passes everything through.
  */
 const auth = getAuth();
-const protect = auth?.middleware({ loginUrl: "/admin/login", publicRoutes: ["/admin/login"] });
+const protect = auth?.middleware({ loginUrl: "/admin/login", publicRoutes: ["/admin/login", "/admin/forgot-password", "/admin/reset-password"] });
 
 export async function proxy(request: NextRequest) {
   if (!protect) return NextResponse.next();

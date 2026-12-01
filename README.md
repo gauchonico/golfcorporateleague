@@ -103,14 +103,14 @@ npm run db:seed        # load sample league content (upserts; --clear removes it
 - CLI fallback if you're ever locked out: `neon neon-auth user set-role <user-id> --roles admin`.
 
 Production notes:
-- Auth emails (password-reset links/codes) use Neon's shared sender, which can be slow or filtered. For self-service resets, configure custom SMTP (your Hostinger mailbox): `neon neon-auth config email-provider`. See the [production checklist](https://neon.com/docs/auth/production-checklist.md).
+- Auth emails send from **"Golf Corporate League" <admin@golfcorporateleague.com>** via Hostinger SMTP (`smtp.hostinger.com:465`). If the admin@ mailbox password changes, update it with `neon neon-auth config email-provider update --type standard …` and check with `neon neon-auth config email-provider test --recipient-email admin@golfcorporateleague.com`.
 - When the domain is live: `neon neon-auth domain add https://golfcorporateleague.com`.
 
 **Branches.** Create a database branch for risky work (`neon checkout dev --create`). It's an instant copy you can throw away.
 
 ## Deploy to Vercel
 
-Import the repo, set **Root Directory = `gcl-web`**, and add the env vars: `DATA_PROVIDER=neon`, `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (a **new** value for production), `ADMIN_EMAILS`, the `*_EMAIL` routing addresses and `NEXT_PUBLIC_SITE_URL`. `vercel.json` pins functions to **fra1** (Frankfurt) so they run next to the database. Point `golfcorporateleague.com` (Hostinger DNS) at Vercel when ready.
+Import the repo, set **Root Directory = `gcl-web`**, and add the env vars: `DATA_PROVIDER=neon`, `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (a **new** value for production), `ADMIN_EMAILS`, the `*_EMAIL` routing addresses and `NEXT_PUBLIC_SITE_URL`. `vercel.json` pins functions to **fra1** (Frankfurt) so they run next to the database. **Live at https://golfcorporateleague.com** (Hostinger DNS: A `@` → 216.198.79.1, CNAME `www` → Vercel; `www` redirects to the apex). Leave the Hostinger MX/SPF records alone; they carry the info@/admin@ email.
 
 ## Move to Laravel Cloud later
 
@@ -153,7 +153,7 @@ Photos are used under the [Unsplash License](https://unsplash.com/license) (free
 
 ## Content checklist before launch
 
-- [ ] Replace the placeholder shield (`components/brand/Logo.tsx` → `ShieldMark`, `public/brand/`, `src/app/icon.svg`) with the official GCL artwork
+- [x] Official GCL crest in use (`public/brand/`, favicons and share image in `src/app/`). Regenerate with `node scripts/make-logo-assets.mjs` if the artwork changes
 - [ ] Leadership titles and bios (`lib/data/seed/leadership.ts`, currently "Leadership Team")
 - [ ] Venue par and yardage (currently "TBC"), plus confirmed fixture dates
 - [ ] Replace sample 2026 results/standings (marked **Sample data**)

@@ -15,7 +15,9 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 const mediaKit = [
-  { label: "GCL shield (placeholder SVG)", href: "/downloads/gcl-shield-placeholder.svg", icon: ImageIcon, meta: "SVG" },
+  { label: "GCL logo with wordmark", href: "/downloads/gcl_logo.jpg", icon: ImageIcon, meta: "JPG" },
+  { label: "GCL crest", href: "/downloads/gcl_logo_crest.jpg", icon: ImageIcon, meta: "JPG" },
+  { label: "GCL crest (transparent background)", href: "/downloads/gcl-crest-transparent.png", icon: ImageIcon, meta: "PNG" },
   { label: "League fact sheet", href: "/downloads/gcl-fact-sheet.txt", icon: FileText, meta: "TXT" },
   { label: "Brand colours & usage", href: "/downloads/gcl-brand-colours.txt", icon: FileText, meta: "TXT" },
 ];

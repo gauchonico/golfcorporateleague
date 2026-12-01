@@ -8,4 +8,4 @@ Charcoal           #202722  - body text
 TAGLINE: Where Business Meets the Fairway
 STRAPLINE: Sport. Business. Impact.
 
-Note: the official GCL shield artwork will replace the placeholder SVG.
+LOGO FILES: gcl_logo.jpg (with wordmark), gcl_logo_crest.jpg, gcl-crest-transparent.png (for dark backgrounds)

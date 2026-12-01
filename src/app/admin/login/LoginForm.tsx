@@ -1,6 +1,7 @@
 "use client";
 
 import { Eye, EyeOff, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth/client";
@@ -42,7 +43,12 @@ export function LoginForm({ next }: { next: string }) {
         <input id="email" name="email" type="email" required autoComplete="email" className="field" />
       </div>
       <div>
-        <label htmlFor="password" className="field-label">Password</label>
+        <div className="mb-1.5 flex items-center justify-between">
+          <label htmlFor="password" className="text-sm font-medium text-charcoal">Password</label>
+          <Link href="/admin/forgot-password" className="text-sm font-medium text-forest underline-offset-2 hover:underline">
+            Forgot password?
+          </Link>
+        </div>
         <div className="relative">
           <input id="password" name="password" type={show ? "text" : "password"} required autoComplete="current-password" className="field pr-11" />
           <button
@@ -60,7 +66,7 @@ export function LoginForm({ next }: { next: string }) {
         {loading && <Loader2 size={16} className="animate-spin" />} Sign in
       </button>
       <p className="text-center text-xs text-stone">
-        No account? Ask a GCL administrator to add you. Forgot your password? An administrator can reset it.
+        No account? Ask a GCL administrator to add you.
       </p>
     </form>
   );

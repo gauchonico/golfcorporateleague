@@ -25,8 +25,8 @@ export function AdminTopBar({
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-1 py-2 sm:gap-x-8 sm:gap-y-4 sm:px-2 sm:py-3">
       <Link href="/admin" className="flex items-center gap-2.5">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-forest">
-          <ShieldMark className="h-7 w-6" />
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-white shadow-card">
+          <ShieldMark className="h-8 w-7" />
         </span>
         <span className="font-display text-base font-extrabold tracking-tight text-forest sm:text-lg">GCL&nbsp;ADMIN</span>
       </Link>
