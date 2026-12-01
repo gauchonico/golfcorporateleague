@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.neon
+.env*.backup
+.env.neon
+
+.vercel
+.env*

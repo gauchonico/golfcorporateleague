@@ -1,0 +1,11 @@
+GCL BRAND COLOURS
+Deep forest green  #123D2B  - primary backgrounds, headings
+Fairway green      #397B4E  - accents, links, secondary surfaces
+Warm gold          #C7A45D  - calls to action, highlights
+Ivory              #F7F5EF  - page background
+Charcoal           #202722  - body text
+
+TAGLINE: Where Business Meets the Fairway
+STRAPLINE: Sport. Business. Impact.
+
+Note: the official GCL shield artwork will replace the placeholder SVG.

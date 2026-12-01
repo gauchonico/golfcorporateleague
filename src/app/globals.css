@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ─── GCL brand tokens ─────────────────────────────────────────── */
+/* Core brand guideline colours: forest, fairway, gold, ivory, charcoal.
+   All other tokens are tints/shades derived from them (mirrored in components/brand/palette.ts). */
+@theme {
+  --color-forest: #123d2b;
+  --color-forest-950: #0a2419;
+  --color-forest-800: #184a35;
+  --color-fairway: #397b4e;
+  --color-fairway-300: #8fbf98;
+  --color-fairway-100: #dcebdc;
+  --color-gold: #c7a45d;
+  /* gold-700: text-safe gold for light backgrounds (5:1 on white). Use instead of text-gold on ivory/white. */
+  --color-gold-700: #7a5d22;
+  --color-gold-300: #e2cc98;
+  --color-gold-100: #f3ead4;
+  --color-ivory: #f7f5ef;
+  --color-ivory-200: #eeeae0;
+  --color-charcoal: #202722;
+  --color-stone: #5f6b63;
+  --color-line: #e2ddd0;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --shadow-card: 0 1px 2px rgb(18 61 43 / 0.04), 0 8px 24px -12px rgb(18 61 43 / 0.12);
+  --shadow-float: 0 20px 50px -20px rgb(10 36 25 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-forest);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-fairway;
+  }
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300;
+  }
+  .btn-gold,
+  .btn-forest,
+  .btn-ghost-light,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-gold {
+    @apply bg-gold text-forest-950 shadow-[0_8px_20px_-8px_rgb(199_164_93/0.7)] hover:bg-gold-300;
+  }
+  .btn-forest {
+    @apply bg-forest text-ivory hover:bg-forest-800;
+  }
+  .btn-ghost-light {
+    @apply border border-white/30 bg-white/5 text-white backdrop-blur hover:bg-white/15;
+  }
+  .btn-ghost {
+    @apply border border-forest/15 bg-white text-forest hover:border-forest/40;
+  }
+  .card {
+    @apply rounded-3xl border border-line/70 bg-white shadow-card;
+  }
+  .glass {
+    @apply rounded-3xl border border-white/20 bg-white/10 backdrop-blur-md;
+  }
+  .glass-light {
+    @apply rounded-3xl border border-white/60 bg-white/55 backdrop-blur-xl;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-charcoal;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base text-charcoal placeholder:text-stone/60 sm:py-2.5 sm:text-sm transition focus:border-fairway focus:outline-none focus:ring-4 focus:ring-fairway/15;
+  }
+  .field-error {
+    @apply mt-1 text-xs font-medium text-red-700;
+  }
+  .prose-gcl p {
+    @apply mb-4 leading-relaxed text-stone;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility bg-grain {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Horizontal swipe rows on mobile: hide the scrollbar but keep scrolling */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Bottom padding that respects the iPhone home indicator */
+@utility pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}

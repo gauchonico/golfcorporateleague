@@ -1,0 +1,9 @@
+# Never upload local secrets or tooling state
+.env
+.env.*
+!.env.example
+.neon
+*.backup
+# Design references aren't needed to build the site
+references
+*.png.bak
