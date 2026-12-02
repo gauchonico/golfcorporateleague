@@ -94,4 +94,30 @@ export const laravelRepository: GclRepository = {
       method: "PUT", body: JSON.stringify({ rows, source }), cache: "no-store",
     });
   },
+
+  createTournament: (input) =>
+    api("/api/admin/tournaments", () => mock.createTournament(input), { method: "POST", body: JSON.stringify(input), cache: "no-store" }),
+  updateTournament: (id, input) =>
+    api(`/api/admin/tournaments/${encodeURIComponent(id)}`, () => mock.updateTournament(id, input), {
+      method: "PUT", body: JSON.stringify(input), cache: "no-store",
+    }),
+  deleteTournament: async (id) => {
+    await api(`/api/admin/tournaments/${encodeURIComponent(id)}`, () => mock.deleteTournament(id), { method: "DELETE", cache: "no-store" });
+  },
+
+  // Media metadata endpoints (files would be uploaded to Laravel's own storage)
+  listMedia: () => api("/api/admin/media", mock.listMedia, { cache: "no-store" }),
+  getMedia: (id) => api(`/api/admin/media/${encodeURIComponent(id)}`, () => mock.getMedia(id), { cache: "no-store" }),
+  createMedia: (input) =>
+    api("/api/admin/media", () => mock.createMedia(input), { method: "POST", body: JSON.stringify(input), cache: "no-store" }),
+  updateMediaAlt: async (id, alt) => {
+    await api(`/api/admin/media/${encodeURIComponent(id)}`, () => mock.updateMediaAlt(id, alt), {
+      method: "PATCH", body: JSON.stringify({ alt }), cache: "no-store",
+    });
+  },
+  deleteMedia: async (id) => {
+    await api(`/api/admin/media/${encodeURIComponent(id)}`, () => mock.deleteMedia(id), { method: "DELETE", cache: "no-store" });
+  },
+  findMediaUsage: (url) =>
+    api(`/api/admin/media/usage?url=${encodeURIComponent(url)}`, () => mock.findMediaUsage(url), { cache: "no-store" }),
 };

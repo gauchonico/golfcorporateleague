@@ -50,7 +50,27 @@ export type Tournament = {
   registrationUrl: string | null;
   /** Event photo (e.g. Neon Object Storage URL). null → stock fallback / illustration */
   imageUrl: string | null;
+  /** Description of the event photo for screen readers (falls back to the event name) */
+  imageAlt?: string | null;
   isSample: boolean;
+};
+
+/** Editable fields of an event (admin create/update). */
+export type TournamentInput = Omit<Tournament, "id" | "isSample">;
+
+/** An image uploaded through the admin media library. */
+export type MediaItem = {
+  id: string;
+  storageKey: string;
+  url: string;
+  filename: string;
+  alt: string;
+  contentType: string;
+  sizeBytes: number;
+  width: number | null;
+  height: number | null;
+  uploadedBy: string | null;
+  createdAt: string;
 };
 
 /** Clean round summary — deliberately NOT shot-by-shot telemetry. */

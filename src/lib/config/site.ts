@@ -91,8 +91,9 @@ export const publicPages = [...mainNav.map((n) => n.href), registerCta.href, "/p
 
 export const adminNav: NavItem[] = [
   { href: "/admin", label: "Overview" },
-  { href: "/admin/tournaments", label: "Tournaments" },
+  { href: "/admin/tournaments", label: "Events" },
   { href: "/admin/standings", label: "Standings" },
+  { href: "/admin/media", label: "Media" },
   { href: "/admin/content", label: "Content" },
   { href: "/admin/submissions", label: "Submissions" },
   { href: "/admin/users", label: "Users" },

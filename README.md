@@ -142,7 +142,10 @@ Set `DATA_PROVIDER=laravel`, `LARAVEL_API_URL` and `LARAVEL_API_TOKEN`. Implemen
 - **Content:** Draft → Review → Published → Archived board. Only published items appear publicly.
 - **Standings:** inline table editing, **CSV import** with validation and preview, CSV export, save & publish (updates the "last updated" date).
 - **Submissions:** filter by form, **CSV export** (formula-injection safe, Excel-friendly BOM).
-- **Tournaments:** read-only list in v1. Edit in the Neon Console (Tables / SQL editor).
+- **Events** (`/admin/tournaments`): create, edit and delete events: name, season, round, date (empty = "To be announced"), tee time, venue, format, status, summary, registration link, web address and photo (picked from the media library). Round results are still entered in the Neon Console (`round_summaries`).
+- **Media** (`/admin/media`): upload images (drag and drop or file picker, several at once), add descriptions for screen readers, copy links, delete. Uploads are re-encoded to WebP, capped at 2400px and stripped of metadata such as phone GPS location. An image used by an event can't be deleted until the event uses another photo.
+  - Files live in the Neon Object Storage bucket `media` (declared in `neon.ts`, public read); rows in the `media` table (`db/migrations/0003_media_library.sql`).
+  - Production needs `MEDIA_S3_ENDPOINT`, `MEDIA_S3_REGION`, `MEDIA_S3_ACCESS_KEY_ID`, `MEDIA_S3_SECRET_ACCESS_KEY` on Vercel (same values as the local `AWS_*` ones from `neon env pull`).
 
 Lightweight by design: no shot-by-shot telemetry or live scoring in v1.
 

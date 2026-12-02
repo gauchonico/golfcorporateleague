@@ -110,8 +110,8 @@ const eventPool = [
  * Neon Object Storage) always wins. Otherwise a stock golf photo is used
  * (removable via NEXT_PUBLIC_USE_STOCK_IMAGES=false).
  */
-export function eventPhoto(t: { name: string; imageUrl: string | null; season: string; round: number }): Photo | null {
-  if (t.imageUrl) return { src: t.imageUrl, alt: t.name };
+export function eventPhoto(t: { name: string; imageUrl: string | null; imageAlt?: string | null; season: string; round: number }): Photo | null {
+  if (t.imageUrl) return { src: t.imageUrl, alt: t.imageAlt || t.name };
   if (!stockImagesEnabled) return null;
   const offset = (Number(t.season) % 2) * 3; // alternate seasons start at a different photo
   return eventPool[(t.round - 1 + offset) % eventPool.length];

@@ -4,6 +4,7 @@ import type {
   Gallery,
   IndividualStanding,
   Leader,
+  MediaItem,
   Post,
   RoundSummary,
   Sponsor,
@@ -11,10 +12,12 @@ import type {
   StandingsMeta,
   TeamStanding,
   Tournament,
+  TournamentInput,
   Venue,
 } from "@/lib/types";
 
 export type NewSubmission = Omit<FormSubmission, "id" | "createdAt" | "status">;
+export type NewMedia = Omit<MediaItem, "id" | "createdAt">;
 
 /**
  * The single data boundary for the app. Pages and API routes depend on this
@@ -54,4 +57,18 @@ export interface GclRepository {
     rows: Omit<TeamStanding, "id" | "season">[],
     source: "admin" | "csv"
   ): Promise<void>;
+
+  // Events (admin)
+  createTournament(input: TournamentInput): Promise<Tournament>;
+  updateTournament(id: string, input: TournamentInput): Promise<Tournament>;
+  deleteTournament(id: string): Promise<void>;
+
+  // Media library (admin). Files live in object storage; these rows describe them.
+  listMedia(): Promise<MediaItem[]>;
+  getMedia(id: string): Promise<MediaItem | null>;
+  createMedia(input: NewMedia): Promise<MediaItem>;
+  updateMediaAlt(id: string, alt: string): Promise<void>;
+  deleteMedia(id: string): Promise<void>;
+  /** Events whose photo is this URL (so an image in use isn't deleted by accident). */
+  findMediaUsage(url: string): Promise<{ label: string; href: string }[]>;
 }

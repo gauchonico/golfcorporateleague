@@ -4,12 +4,14 @@ import type {
   Gallery,
   IndividualStanding,
   Leader,
+  MediaItem,
   Post,
   RoundSummary,
   Sponsor,
   StandingsMeta,
   TeamStanding,
   Tournament,
+  TournamentInput,
   Venue,
 } from "@/lib/types";
 import { mockRepository as mock } from "./mock-repository";
@@ -29,7 +31,9 @@ async function read<T>(
   label: string,
   query: (sql: NonNullable<ReturnType<typeof getSql>>) => Promise<Row[]>,
   map: (r: Row) => T,
-  fallback: () => Promise<T[]>
+  fallback: () => Promise<T[]>,
+  /** false once a table is admin-managed: an empty result is real, not "not set up yet" */
+  fallbackOnEmpty = true
 ): Promise<T[]> {
   const sql = getSql();
   if (!sql) return fallback();
@@ -43,7 +47,7 @@ async function read<T>(
       await new Promise((r) => setTimeout(r, 300));
       rows = await query(sql);
     }
-    if (!rows.length) return fallback();
+    if (!rows.length && fallbackOnEmpty) return fallback();
     return rows.map(map);
   } catch (err) {
     console.warn(`[neon] ${label} read failed, using seed data:`, (err as Error).message);
@@ -86,8 +90,26 @@ const toTournament = (r: Row): Tournament => ({
   id: String(r.id), slug: String(r.slug), name: String(r.name), season: String(r.season), round: Number(r.round),
   date: isoDate(r.event_date), teeTime: s(r.tee_time), venueId: s(r.venue_id), format: r.format as Tournament["format"],
   status: r.status as Tournament["status"], summary: String(r.summary ?? ""), registrationUrl: s(r.registration_url),
-  imageUrl: s(r.image_url), isSample: Boolean(r.is_sample),
+  imageUrl: s(r.image_url), imageAlt: s(r.image_alt), isSample: Boolean(r.is_sample),
 });
+const toMedia = (r: Row): MediaItem => ({
+  id: String(r.id), storageKey: String(r.storage_key), url: String(r.url), filename: String(r.filename),
+  alt: String(r.alt ?? ""), contentType: String(r.content_type), sizeBytes: Number(r.size_bytes),
+  width: n(r.width), height: n(r.height), uploadedBy: s(r.uploaded_by), createdAt: iso(r.created_at) ?? "",
+});
+
+/** Turn Postgres constraint errors into messages an editor can act on. */
+function friendly(err: unknown): never {
+  const e = err as { code?: string; constraint?: string; message?: string };
+  const where = `${e.constraint ?? ""} ${e.message ?? ""}`;
+  if (e.code === "23505") {
+    if (/slug/.test(where)) throw new Error("Another event already uses this web address (slug).");
+    if (/season/.test(where)) throw new Error("That season already has an event with this round number.");
+    throw new Error("That would duplicate an existing record.");
+  }
+  if (e.code === "23514") throw new Error("One of the values isn't allowed (check format and status).");
+  throw err instanceof Error ? err : new Error(String(err));
+}
 const toRound = (r: Row): RoundSummary => ({
   id: String(r.id), tournamentId: String(r.tournament_id), teamName: String(r.team_name), points: Number(r.points),
   position: Number(r.position), bestPlayer: s(r.best_player), bestPlayerPoints: n(r.best_player_points), notes: s(r.notes),
@@ -141,14 +163,21 @@ export const neonRepository: GclRepository = {
           ? sql`select * from tournaments where season = ${season} order by round`
           : sql`select * from tournaments order by season desc, round`,
       toTournament,
-      () => mock.getTournaments(season)
+      () => mock.getTournaments(season),
+      false
     ),
   getTournamentBySlug: async (slug) =>
     (
-      await read("tournament", (sql) => sql`select * from tournaments where slug = ${slug} limit 1`, toTournament, async () => {
-        const t = await mock.getTournamentBySlug(slug);
-        return t ? [t] : [];
-      })
+      await read(
+        "tournament",
+        (sql) => sql`select * from tournaments where slug = ${slug} limit 1`,
+        toTournament,
+        async () => {
+          const t = await mock.getTournamentBySlug(slug);
+          return t ? [t] : [];
+        },
+        false
+      )
     )[0] ?? null,
   getRoundSummaries: (id) =>
     read("round_summaries", (sql) => sql`select * from round_summaries where tournament_id = ${id} order by position`, toRound, () =>
@@ -231,5 +260,87 @@ export const neonRepository: GclRepository = {
         insert into standings_meta (season, last_updated, source) values (${season}, now(), ${source})
         on conflict (season) do update set last_updated = excluded.last_updated, source = excluded.source`,
     ]);
+  },
+
+  async createTournament(t: TournamentInput) {
+    const sql = requireSql();
+    try {
+      const rows = await sql`
+        insert into tournaments (slug, name, season, round, event_date, tee_time, venue_id, format, status, summary,
+                                 registration_url, image_url, image_alt, is_sample)
+        values (${t.slug}, ${t.name}, ${t.season}, ${t.round}, ${t.date}, ${t.teeTime}, ${t.venueId}, ${t.format}, ${t.status},
+                ${t.summary}, ${t.registrationUrl}, ${t.imageUrl}, ${t.imageAlt ?? null}, false)
+        returning *`;
+      return toTournament(rows[0]);
+    } catch (e) {
+      friendly(e);
+    }
+  },
+
+  async updateTournament(id, t) {
+    const sql = requireSql();
+    let rows: Row[];
+    try {
+      rows = await sql`
+        update tournaments set
+          slug = ${t.slug}, name = ${t.name}, season = ${t.season}, round = ${t.round}, event_date = ${t.date},
+          tee_time = ${t.teeTime}, venue_id = ${t.venueId}, format = ${t.format}, status = ${t.status}, summary = ${t.summary},
+          registration_url = ${t.registrationUrl}, image_url = ${t.imageUrl}, image_alt = ${t.imageAlt ?? null},
+          is_sample = false
+        where id = ${id}
+        returning *`;
+    } catch (e) {
+      friendly(e);
+    }
+    if (!rows.length) throw new Error("Event not found");
+    return toTournament(rows[0]);
+  },
+
+  async deleteTournament(id) {
+    const sql = requireSql();
+    const rows = await sql`delete from tournaments where id = ${id} returning id`;
+    if (!rows.length) throw new Error("Event not found");
+  },
+
+  async listMedia() {
+    const sql = getSql();
+    if (!sql) return [];
+    const rows = await sql`select * from media order by created_at desc limit 500`;
+    return rows.map(toMedia);
+  },
+
+  async getMedia(id) {
+    const sql = requireSql();
+    const rows = await sql`select * from media where id = ${id}`;
+    return rows[0] ? toMedia(rows[0]) : null;
+  },
+
+  async createMedia(m) {
+    const sql = requireSql();
+    const rows = await sql`
+      insert into media (storage_key, url, filename, alt, content_type, size_bytes, width, height, uploaded_by)
+      values (${m.storageKey}, ${m.url}, ${m.filename}, ${m.alt}, ${m.contentType}, ${m.sizeBytes}, ${m.width}, ${m.height}, ${m.uploadedBy})
+      returning *`;
+    return toMedia(rows[0]);
+  },
+
+  async updateMediaAlt(id, alt) {
+    const sql = requireSql();
+    // Events using this image pick up the new description too
+    const rows = await sql`update media set alt = ${alt} where id = ${id} returning url`;
+    if (!rows.length) throw new Error("Image not found");
+    await sql`update tournaments set image_alt = ${alt} where image_url = ${String(rows[0].url)}`;
+  },
+
+  async deleteMedia(id) {
+    const sql = requireSql();
+    const rows = await sql`delete from media where id = ${id} returning id`;
+    if (!rows.length) throw new Error("Image not found");
+  },
+
+  async findMediaUsage(url) {
+    const sql = requireSql();
+    const rows = await sql`select name, season, round from tournaments where image_url = ${url} order by season, round`;
+    return rows.map((r) => ({ label: `${r.name} (${r.season}, round ${r.round})`, href: "/admin/tournaments" }));
   },
 };
