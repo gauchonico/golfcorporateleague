@@ -1,9 +1,8 @@
 import Image from "next/image";
+import footerBg from "../../../public/brand/footerbg.jpg";
 import Link from "next/link";
-import { FairwayArt } from "@/components/brand/FairwayArt";
 import { Logo } from "@/components/brand/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import { img } from "@/lib/content/images";
 import { mainNav, registerCta, site } from "@/lib/config/site";
 import { SocialLinks } from "@/components/brand/SocialLinks";
 
@@ -13,17 +12,12 @@ import { SocialLinks } from "@/components/brand/SocialLinks";
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  const photo = img("footer");
   const explore = mainNav.filter((n) => n.href !== "/");
 
   return (
     <footer className="relative isolate mt-24 overflow-hidden text-white">
       {/* Background: photo (or brand illustration) with ivory fade on top, forest at the bottom */}
-      {photo ? (
-        <Image src={photo.src} alt="" fill sizes="100vw" className="-z-20 object-cover object-[center_72%]" />
-      ) : (
-        <FairwayArt className="-z-20" />
-      )}
+      <Image src={footerBg} alt="" fill sizes="100vw" placeholder="blur" className="-z-20 object-cover object-[center_60%]" />
       <div
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--color-ivory)_0%,color-mix(in_srgb,var(--color-ivory)_85%,transparent)_22%,color-mix(in_srgb,var(--color-ivory)_10%,transparent)_45%,color-mix(in_srgb,var(--color-forest-950)_35%,transparent)_70%,color-mix(in_srgb,var(--color-forest-950)_92%,transparent)_100%)]"
         aria-hidden="true"

@@ -195,7 +195,7 @@ export const impactCommitments = [
     key: "next-gen",
     title: "The next generation of golfers",
     body: "Supporting the development of Uganda's next generation of golfers and future leaders.",
-    image: "howPathways",
+    image: "impactNextGen",
   },
   {
     key: "environment",

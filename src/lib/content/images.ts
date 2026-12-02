@@ -35,6 +35,8 @@ const catalogue = {
   workspace: unsplash("1556761175-4b46a572b786", "Open-plan corporate office"),
   seedling: unsplash("1542601906990-b4d3fb778b09", "Hands holding a young seedling in soil"),
   recyclingBins: unsplash("1532996122724-e3c354a0b15b", "Row of colour-coded waste separation bins"),
+  // Local photo (Pexels licence; photographer Victor Martinez, pexels.com/photo/14188137)
+  nextGenGirl: { src: "/images/next-gen-girl.jpg", alt: "Young girl golfer in a red top swinging a driver on a tree-lined course" },
   classroom: unsplash("1503676260728-1c00da094a0b", "Books, pencils and alphabet blocks on a school desk"),
 } satisfies Record<string, Photo>;
 
@@ -57,6 +59,7 @@ const assignments = {
   howMentoring: catalogue.handshake,
   howEquipment: catalogue.clubsInBag,
   howPathways: catalogue.golferSwing,
+  impactNextGen: catalogue.nextGenGirl,
   esgHero: catalogue.seedling,
   esgTrees: catalogue.seedling,
   esgBins: catalogue.recyclingBins,
